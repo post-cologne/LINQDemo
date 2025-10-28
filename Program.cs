@@ -208,10 +208,15 @@ Console.Clear();
 // }
 
 // [1.24a] How many character(s) have a species of Kremling?
-int kremlingCount = characters.Where(c => c.Species == "Kremling").Count();
-Console.WriteLine("kremlingCount: " + kremlingCount);
+// int kremlingCount = characters.Where(c => c.Species == "Kremling").Count();
+// Console.WriteLine("kremlingCount: " + kremlingCount);
 
 // [1.24b] List the character(s) that have a species of Kremling - return character name only.
+foreach(var character in characters.Where(c => c.Species == "Kremling").Select(c => c.Name))
+{
+  Console.WriteLine($"\t{character}");
+}
+
 // [1.25a] How many character(s) in the Mario series are Human species?
 // [1.25b] List the character(s) in the Mario series that are Human species - return character name only.
 // [1.25c] How many character(s) in the Mario series are Koopa species?
