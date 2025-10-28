@@ -137,12 +137,15 @@ Console.Clear();
 // Console.WriteLine("dk64Count: " + dk64Count);
 
 // [1.20b] List the character(s) that made their first appearance in Donkey Kong 64 - return character name only.
-foreach(var character in characters.Where(c => c.FirstAppearedIn == "Donkey Kong 64").Select(c => c.Name))
-{
-  Console.WriteLine($"\t{character}");
-}
+// foreach(var character in characters.Where(c => c.FirstAppearedIn == "Donkey Kong 64").Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{character}");
+// }
 
 // [1.21a] Are there any character(s) with no alias (all series)?
+bool noAliasAllSeries = characters.Any(c => c.Alias.Count() == 0);
+Console.WriteLine("Are there any character(s) with no alias (all series)? " + noAliasAllSeries);
+
 // [1.21b] How many character(s) with no alias (all series)?
 // [1.21c] List the character(s) with no alias (all series) - return character name, alias and series only. 
 // [1.21d] Are there any character(s) with no alias (Mario series)?
