@@ -202,14 +202,16 @@ Console.Clear();
 // + hasWinterKong);
 
 // [1.23b] List the character(s) that have an alias of Winter Kong - return character name and alias only.
-foreach(var character in characters.Where(c => c.Alias.Contains("Winter Kong")).Select(c => new {c.Name, c.Alias}))
-{
-  Console.WriteLine($"\t{character.Name} - Alias(s): {String.Join(", ", character.Alias)}");
-}
+// foreach(var character in characters.Where(c => c.Alias.Contains("Winter Kong")).Select(c => new {c.Name, c.Alias}))
+// {
+//   Console.WriteLine($"\t{character.Name} - Alias(s): {String.Join(", ", character.Alias)}");
+// }
 
 // [1.24a] How many character(s) have a species of Kremling?
-// [1.24b] List the character(s) that have a species of Kremling - return character name only.
+int kremlingCount = characters.Where(c => c.Species == "Kremling").Count();
+Console.WriteLine("kremlingCount: " + kremlingCount);
 
+// [1.24b] List the character(s) that have a species of Kremling - return character name only.
 // [1.25a] How many character(s) in the Mario series are Human species?
 // [1.25b] List the character(s) in the Mario series that are Human species - return character name only.
 // [1.25c] How many character(s) in the Mario series are Koopa species?
