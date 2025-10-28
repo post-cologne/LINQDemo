@@ -1,14 +1,15 @@
 ﻿using System.Text.Json;
 
-
+List<Character> dks = JsonSerializer.Deserialize<List<Character>>(File.ReadAllText("dk.json"));
 // deserialize mario json from file into list <Mario>
 List<Character> marios = JsonSerializer.Deserialize<List<Character>>(File.ReadAllText("mario.json"));
-List<Character> dks = JsonSerializer.Deserialize<List<Character>>(File.ReadAllText("dk.json"));
+
 
 // combine both lists into one
 List<Character> characters = [];
-characters.AddRange(marios);
 characters.AddRange(dks);
+characters.AddRange(marios);
+
 
 // //display all characters
 // foreach (Character character in characters)
@@ -19,4 +20,10 @@ characters.AddRange(dks);
 Console.Clear();
 
 //display first charcater
-Console.WriteLine(characters.First().Display());
+// Console.WriteLine(characters.First().Display());
+
+//display first 5 characters
+foreach (Character character in characters.Take(5))
+{
+    Console.WriteLine(character.Display());
+}
