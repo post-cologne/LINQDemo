@@ -127,12 +127,15 @@ Console.Clear();
 // Console.WriteLine("dk1981: " + dk1981);
 
 // [1.19f] List the character(s) created in that 1981 (Donkey Kong series) - return character name only.
-foreach(var character in characters.Where(c => c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Select(c => c.Name))
-{
-  Console.WriteLine($"\t{character}");
-}
+// foreach(var character in characters.Where(c => c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{character}");
+// }
 
 // [1.20a] How many character(s) made their first appearance in Donkey Kong 64?
+int dk64Count = characters.Where(c => c.FirstAppearedIn == "Donkey Kong 64").Count();
+Console.WriteLine("dk64Count: " + dk64Count);
+
 // [1.20b] List the character(s) that made their first appearance in Donkey Kong 64 - return character name only.
 
 // [1.21a] Are there any character(s) with no alias (all series)?
