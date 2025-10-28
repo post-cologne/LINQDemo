@@ -242,9 +242,13 @@ Console.Clear();
 // Console.WriteLine("otherMarioCount: " + otherMarioCount);
 
 // [1.25f] List the character(s) in the Mario series that are something other than Human or Koopa species - return character name and species only.
-foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.Species != "Human" && c.Species != "Koopa").Select(c => new {c.Name, c.Species}))
+// foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.Species != "Human" && c.Species != "Koopa").Select(c => new {c.Name, c.Species}))
+// {
+//   Console.WriteLine($"\t{character.Name} - {character.Species}");
+// }
+
+// [1.26] List the character(s) in the Donkey Kong series that are something other than Human or Kong species - return character name and species only?
+foreach(var character in characters.Where(c => c.Series.Contains("Donkey Kong") && c.Species != "Human" && c.Species != "Kong").Select(c => new {c.Name, c.Species}))
 {
   Console.WriteLine($"\t{character.Name} - {character.Species}");
 }
-
-// [1.26] List the character(s) in the Donkey Kong series that are something other than Human or Kong species - return character name and species only?
