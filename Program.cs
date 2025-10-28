@@ -23,7 +23,13 @@ Console.Clear();
 // Console.WriteLine(characters.First().Display());
 
 //display first 5 characters
-foreach (Character character in characters.Take(5))
+// foreach (Character character in characters.Take(5))
+// {
+//     Console.WriteLine(character.Display());
+// }
+
+//display every character except the first five
+foreach (Character character in characters.Skip(5))
 {
     Console.WriteLine(character.Display());
 }
