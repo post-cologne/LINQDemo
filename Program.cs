@@ -143,10 +143,14 @@ Console.Clear();
 // }
 
 // [1.21a] Are there any character(s) with no alias (all series)?
-bool noAliasAllSeries = characters.Any(c => c.Alias.Count() == 0);
-Console.WriteLine("Are there any character(s) with no alias (all series)? " + noAliasAllSeries);
+// bool noAliasAllSeries = characters.Any(c => c.Alias.Count() == 0);
+// Console.WriteLine("Are there any character(s) with no alias (all series)? " + noAliasAllSeries);
 
 // [1.21b] How many character(s) with no alias (all series)?
+int noAliasAllSeriesCount = characters.Where(c => c.Alias.Count() == 0).Count();
+Console.WriteLine("How many character(s) with no alias (all series)? " + no
+AliasAllSeriesCount);
+
 // [1.21c] List the character(s) with no alias (all series) - return character name, alias and series only. 
 // [1.21d] Are there any character(s) with no alias (Mario series)?
 // [1.21e] How many character(s) with no alias (Mario series)?
