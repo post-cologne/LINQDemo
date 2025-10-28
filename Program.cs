@@ -180,12 +180,16 @@ Console.Clear();
 // Console.WriteLine("How many character(s) with no alias (Donkey Kong series)? " + noAliasDkSeriesCount);
 
 // [1.21i] List the character(s) with no alias (Donkey Kong series) - return character name and alias only.
-foreach(var character in characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count() == 0).Select(c => new {c.Name, c.Alias}))
-{
-  Console.WriteLine($"\t{character.Name} - Alias Count: {character.Alias.Count()}");
-}
+// foreach(var character in characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count() == 0).Select(c => new {c.Name, c.Alias}))
+// {
+//   Console.WriteLine($"\t{character.Name} - Alias Count: {character.Alias.Count()}");
+// }
 
 // [1.22a] Do any character(s) have an alias of Snowmad King (return type must be boolean)?
+bool hasSnowmadKing = characters.Any(c => c.Alias.Contains("Snowmad King"));
+Console.WriteLine("Do any character(s) have an alias of Snowmad King? "
++ hasSnowmadKing);
+
 // [1.22b] List the character(s) that have an alias of Snowmad King - return character name and alias only.
 
 // [1.23a] Do any character(s) that have an alias of Winter Kong (return type must be boolean)?
