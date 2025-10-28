@@ -218,10 +218,15 @@ Console.Clear();
 // }
 
 // [1.25a] How many character(s) in the Mario series are Human species?
-int humanMarioCount = characters.Where(c => c.Series.Contains("Mario") && c.Species == "Human").Count();
-Console.WriteLine("humanMarioCount: " + humanMarioCount);
+// int humanMarioCount = characters.Where(c => c.Series.Contains("Mario") && c.Species == "Human").Count();
+// Console.WriteLine("humanMarioCount: " + humanMarioCount);
 
 // [1.25b] List the character(s) in the Mario series that are Human species - return character name only.
+foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.Species == "Human").Select(c => c.Name))
+{
+  Console.WriteLine($"\t{character}");
+}
+
 // [1.25c] How many character(s) in the Mario series are Koopa species?
 // [1.25d] List the character(s) in the Mario series that are Koopa species - return character name only.
 // [1.25e] How many character(s) in the Mario series are something other than Human or Koopa species?
