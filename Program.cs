@@ -152,13 +152,18 @@ Console.Clear();
 // AliasAllSeriesCount);
 
 // [1.21c] List the character(s) with no alias (all series) - return character name, alias and series only.
-foreach(var character in characters.Where(c => c.Alias.Count() == 0).Select(c => new {c.Name, c.Alias, c.Series}))
-{
-  Console.WriteLine($"\t{character.Name} - Alias Count: {character.Alias.Count()} - Series: {character.Series}");
-}
+// foreach(var character in characters.Where(c => c.Alias.Count() == 0).Select(c => new {c.Name, c.Alias, c.Series}))
+// {
+//   Console.WriteLine($"\t{character.Name} - Alias Count: {character.Alias.Count()} - Series: {character.Series}");
+// }
 
 // [1.21d] Are there any character(s) with no alias (Mario series)?
+// bool noAliasMarioSeries = characters.Any(c => c.Series.Contains("Mario") && c.Alias.Count() == 0);
+// Console.WriteLine("Are there any character(s) with no alias (Mario series)? " + noAliasMarioSeries);
+
 // [1.21e] How many character(s) with no alias (Mario series)?
+int noAliasMarioSeriesCount = characters.Where(c => c.Series.Contains("Mario") && c.Alias.Count() == 0).Count();
+Console.WriteLine("How many character(s) with no alias (Mario series)? " + noAliasMarioSeriesCount);
 // [1.21f] List the character(s) with no alias (Mario series) - return character name and alias only. 
 // [1.21g] Are there any character(s) with no alias (Donkey Kong series)?
 // [1.21h] How many character(s) with no alias (Donkey Kong series)? 
