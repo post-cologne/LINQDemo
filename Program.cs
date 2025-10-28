@@ -113,10 +113,15 @@ Console.Clear();
 // }
 
 // [1.19c] How many character(s) were created in 1981 (Mario series)?
-int mario1981 = characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Count();
-Console.WriteLine("mario1981: " + mario1981);
+// int mario1981 = characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Count();
+// Console.WriteLine("mario1981: " + mario1981);
 
-// [1.19d] List the character(s) created in that 1981 (Mario series) - return character name only. 
+// [1.19d] List the character(s) created in that 1981 (Mario series) - return character name only.
+foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Select(c => c.Name))
+{
+  Console.WriteLine($"\t{character}");
+}
+
 // [1.19e] How many character(s) were created in 1981 (Donkey Kong series)? 
 // [1.19f] List the character(s) created in that 1981 (Donkey Kong series) - return character name only.
 
