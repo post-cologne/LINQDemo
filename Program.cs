@@ -10,8 +10,13 @@ List<Character> characters = [];
 characters.AddRange(marios);
 characters.AddRange(dks);
 
-//display all characters
-foreach (Character character in characters)
-{
-    Console.WriteLine(character.Display());
-}
+// //display all characters
+// foreach (Character character in characters)
+// {
+//     Console.WriteLine(character.Display());
+// }
+
+Console.Clear();
+
+//display first charcater
+Console.WriteLine(characters.First().Display());
